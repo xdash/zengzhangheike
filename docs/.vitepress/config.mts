@@ -14,7 +14,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'zengzhangheike.com' }],
     ['meta', { property: 'og:title', content: '《增长黑客》范冰 著 · 作者开源，全文免费' }],
-    ['meta', { property: 'og:description', content: '国内最早系统阐述增长黑客方法论的著作。2015 年电子工业出版社出版，十年之后作者本人把全文免费放到了阳光下。' }],
+    ['meta', { property: 'og:description', content: '国内最早系统阐述增长黑客方法论的著作。如今，作者本人把全文免费放到了阳光下。' }],
     ['meta', { property: 'og:image', content: 'https://zengzhangheike.com/cover.jpeg' }],
     ['meta', { property: 'og:url', content: 'https://zengzhangheike.com/' }],
   ],

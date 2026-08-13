@@ -53,7 +53,7 @@ def inject_frontmatter(text: str, title: str) -> str:
 def write_book_index(book_dir: Path, chapters: list) -> None:
     lines = [
         '# 《增长黑客》开源版\n',
-        f'> 范冰 著 · 电子工业出版社（2015 年 7 月）· 与 [GitHub 仓库]({BOOK_REPO_URL}) 同步\n',
+        f'> 范冰 著 · 电子工业出版社 · 与 [GitHub 仓库]({BOOK_REPO_URL}) 同步\n',
         '作者本人免费开放全文，保留原书全部插图。'
         f'发现错漏欢迎到 [GitHub]({BOOK_REPO_URL}) 提 Issue 或 PR；'
         '转载请务必注明出处与作者，商业用途须获作者书面许可。\n',
