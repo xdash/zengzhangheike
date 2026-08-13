@@ -1,0 +1,17 @@
+{
+  "name": "zengzhangheike",
+  "version": "1.0.0",
+  "description": "zengzhangheike.com — 范冰《增长黑客》官方站：作者本人开源，全文免费阅读",
+  "scripts": {
+    "postinstall": "node scripts/patch-fonts.mjs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "sync:book": "python3 scripts/sync_book.py ../zengzhangheike-the-book/chapters docs"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

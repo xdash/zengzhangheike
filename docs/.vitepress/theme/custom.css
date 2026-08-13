@@ -1,0 +1,53 @@
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ============ dark-geek 全站主题（红黑版，2026-08-13 上线） ============ */
+/* 品牌色：封面红单强调（与纸质书封面同色） */
+:root {
+  --vp-c-brand-1: #ff3b30;
+  --vp-c-brand-2: #ff6f66;
+  --vp-c-brand-3: #c81e1e;
+  --vp-c-brand: #ff3b30;
+  --vp-c-brand-soft: rgba(255, 59, 48, 0.14);
+}
+
+/* 强制暗色下的背景分层（近纯黑） */
+.dark {
+  --vp-c-bg: #0a0a0a;
+  --vp-c-bg-alt: #0f0f0f;
+  --vp-c-bg-soft: #0f0f0f;
+  --vp-c-bg-elv: #131313;
+  --vp-c-bg-mute: #131313;
+  --vp-c-divider: rgba(255, 255, 255, 0.08);
+  --vp-c-gutter: rgba(255, 255, 255, 0.08);
+  --vp-nav-bg-color: rgba(10, 10, 10, 0.82);
+}
+
+/* 品牌名终端化：$ 前缀提示符 */
+.VPNavBarTitle .title::before {
+  content: '$ ';
+  color: var(--vp-c-brand);
+  font-family: 'Menlo', 'JetBrains Mono', 'SF Mono', monospace;
+}
+.VPNavBarTitle .title {
+  font-family: 'Menlo', 'JetBrains Mono', 'SF Mono', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* 品牌名后缀：书名（窄屏隐藏防挤压导航链接） */
+.VPNavBarTitle .title::after {
+  content: '· 《增长黑客》官方站';
+  font-family: 'Menlo', 'JetBrains Mono', 'SF Mono', monospace;
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-text-3, rgba(255, 255, 255, 0.36));
+  margin-left: 10px;
+}
+@media (max-width: 1180px) {
+  .VPNavBarTitle .title::after {
+    display: none;
+  }
+}

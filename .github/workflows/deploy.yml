@@ -1,0 +1,54 @@
+name: sync-and-deploy
+
+on:
+  push:
+    branches: [main]   # 站点自身改动直接发布
+  schedule:
+    - cron: '0 20 * * *'   # 每日 04:00 (Asia/Shanghai) 兜底同步书稿
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout 书 repo
+        uses: actions/checkout@v4
+        with:
+          repository: xdash/zengzhangheike-the-book
+          path: book-src
+
+      - name: 同步书稿
+        run: python3 scripts/sync_book.py book-src/chapters docs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run docs:build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
