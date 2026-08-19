@@ -690,7 +690,7 @@ h1 .em{
   letter-spacing:.02em;
 }
 .btn-primary{
-  background:var(--neon);color:#0C0505;
+  background:var(--neon);color:#fff;font-weight:700;
   box-shadow:0 0 0 rgba(255,59,48,0);
 }
 .btn-primary:hover{
@@ -1056,10 +1056,10 @@ h2.sec-title{
 }
 .dock-btn:hover{border-color:rgba(255,59,48,.55);color:var(--neon)}
 .dock-btn.dock-hot{
-  background:var(--neon);border-color:var(--neon);color:#0C0505;font-weight:700;
+  background:var(--neon);border-color:var(--neon);color:#fff;font-weight:700;
 }
 .dock-btn.dock-hot:hover{
-  color:#0C0505;
+  color:#fff;
   box-shadow:0 6px 26px rgba(255,59,48,.4);
   transform:translateY(-1px);
 }
