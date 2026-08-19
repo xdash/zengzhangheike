@@ -145,6 +145,7 @@ const copy = {
     footBrand: '《增长黑客》· 范冰 著 · 电子工业出版社',
     footGh: 'GitHub 开源仓库',
     footNote: '免费阅读与分享，转载请注明出处',
+    footLinks: '友情链接',
     dockTop: '返回顶部 ↑',
     dockCta: '免费阅读 →',
   },
@@ -267,6 +268,7 @@ const copy = {
     footBrand: 'Growth Hacker · by Fan Bing · Broadview Publishing',
     footGh: 'GitHub Repo',
     footNote: 'Free to read and share — please credit the source',
+    footLinks: 'Links',
     dockTop: 'Back to Top ↑',
     dockCta: 'Read Free →',
   },
@@ -274,6 +276,11 @@ const copy = {
 
 const c = copy[props.lang] || copy.zh
 const bookLink = '/book/'
+const friendLinks = [
+  { label: 'diy-jarvis.com', href: 'https://diy-jarvis.com' },
+  { label: 'fde4.ai', href: 'https://fde4.ai' },
+  { label: 'xdash.me', href: 'https://xdash.me' },
+]
 </script>
 
 <template>
@@ -504,6 +511,9 @@ const bookLink = '/book/'
           <a :href="BOOK_REPO" target="_blank" rel="noopener">{{ c.footGh }}</a>
           <span class="sep">｜</span>
           {{ c.footNote }}
+        </div>
+        <div class="f-links">
+          {{ c.footLinks }}<span class="sep">｜</span><template v-for="(l, i) in friendLinks" :key="l.href"><a :href="l.href" target="_blank" rel="noopener">{{ l.label }}</a><span v-if="i < friendLinks.length - 1" class="sep">｜</span></template>
         </div>
       </div>
     </footer>
@@ -940,6 +950,8 @@ h2.sec-title{
 .foot-inner a{transition:color .2s}
 .foot-inner a:hover{color:var(--neon)}
 .foot-inner .sep{margin:0 12px;color:var(--line-strong)}
+.foot-inner .f-links{font-family:var(--font-mono);letter-spacing:.04em}
+.foot-inner .f-links a{color:var(--ink-3)}
 
 /* ============ 收尾升华区 ============ */
 .closing{
